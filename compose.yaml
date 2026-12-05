@@ -1,0 +1,16 @@
+services:
+  node-app:
+    container_name: node-mysql-project-docker
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      DB_HOST: "127.0.0.1"
+      DB_PORT: "3306"
+      PORT: "3001"
+      TZ: "Asia/Kolkata"
+    restart: unless-stopped
+    init: true
